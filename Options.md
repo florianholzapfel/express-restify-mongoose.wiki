@@ -40,37 +40,64 @@ If ```true```, turn model name to lower case before generating the routes.
 If specified, this is used as the name of the endpoint
 
 ### outputFn
-A function with the signature ```function(res, result)``` that is used to output the result. ```res``` is a restify or express result object, ```result``` is the result that is returned from the mongo db.
+A function with the signature `function(res, result)` that is used to output the result. `res` is a restify or express result object, `result` is the result that is returned from MongoDB.
+
+**Example: truncating the result to set a hard limit on the number of documents to send back to the client**
+```
+restify.defaults({
+  outputFn: function(res, result) {
+    if (result.length > 100) {
+      result.length = 100;
+    }
+    res.status(200).json(result);
+  }
+});
+```
 
 ### private
-String of comma separated field names which are not to be returned by queries that do not have private access.
+String of comma separated fields which are not to be returned by queries that do not have private access.
+
+**Example**
+```
+restify.defaults({
+  private: 'top,secret,fields'
+});
+```
 
 ### protected
-String of comma separated field names which are not to be returned by queries that have public access.
+String of comma separated fields which are not to be returned by queries that have public access.
 
 ### postProcess
-A middleware to be called after the response has been sent.
-    It is only executed on success.  If an error is sent to the client,
-    this is not executed.
+A middleware to be called after the response has been sent. It is only executed on success. If an error is sent to the client, this is not executed.
 
 ### lean
-If ```false```, will not convert to returned values to plain old javascript
-    objects. This is bad for performance, but it allows for returning virtuals, getters    and setters.
+If `false`, will not convert to returned values to plain old javascript objects. This is bad for performance, but it allows for returning virtuals, getters and setters.
 
 ### findOneAndUpdate
-If ```false```, will first find documents by id and then call save. This
-    allows mongoose validators to be called. Default is ```true```.
-    (For more information, read the Mongoose docs:
-    http://mongoosejs.com/docs/api.html#model_Model.findByIdAndUpdate)
+If `false`, will first find documents by id and then call save. This allows mongoose validators to be called. For more information, read the Mongoose docs: http://mongoosejs.com/docs/api.html#model_Model.findByIdAndUpdate)
+
+*Defaults to `true`*
 
 ### findOneAndRemove
-If ```false```, will first find documents by id and then call remove. This
-    allows mongoose post and pre hooks to be called. Default is ```true```.
-    (For more information, read the Mongoose docs:
-    http://mongoosejs.com/docs/api.html#model_Model.findOneAndRemove) 
+If `false`, will first find documents by `idProperty` and then call remove. This allows mongoose `post` and `pre` hooks to be called. For more information, read the Mongoose docs: http://mongoosejs.com/docs/api.html#model_Model.findOneAndRemove) 
+
+*Defaults to `true`*
 
 ### contextFilter
-`function(model, req, cb)`. Allows authorization per request, for example filtering items based on req.user. Defaults to `cb(model)`.
+`function(model, req, cb)`. Allows authorization per request, for example filtering items based on req.user. 
+
+*Defaults to `cb(model)`*
+
+**Example**
+```
+restify.defaults({
+  contextFilter: function(model, req, cb) {
+    cb(model.find({
+      user: req.user._id
+    }));
+  }
+});
+```
 
 ### postCreate
 A function with the signature `function (res, result, done)` which is run after document creation.
