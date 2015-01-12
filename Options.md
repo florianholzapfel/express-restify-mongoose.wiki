@@ -70,7 +70,7 @@ restify.defaults({
 String of comma separated fields which are not to be returned by queries that do not have private access.
 
 **Example**
-```
+```javascript
 restify.defaults({
   private: 'top,secret,fields'
 });
@@ -103,7 +103,7 @@ If `false`, will first find documents by `idProperty` and then call remove. This
 Allows authorization per request, for example filtering items based on req.user. 
 
 **Example**
-```
+```javascript
 restify.defaults({
   contextFilter: function(model, req, cb) {
     cb(model.find({
