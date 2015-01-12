@@ -100,9 +100,9 @@ If `false`, will first find documents by `idProperty` and then call remove. This
 ### contextFilter
 *Defaults to `cb(model)`*
 
-Allows authorization per request, for example filtering items based on req.user. 
+Filter the result set before executing a request. 
 
-**Example**
+**Example: filtering items based on req.user**
 ```javascript
 restify.defaults({
   contextFilter: function(model, req, cb) {
@@ -114,10 +114,10 @@ restify.defaults({
 ```
 
 ### postCreate
-A function with the signature `function (res, result, done)` which is run after document creation.
+A function with the signature `function(res, result, done)` which is run after document creation.
 
 ### postDelete
-A function with the signature `function (res, result, done)` which is run after document deletion.
+A function with the signature `function(res, result, done)` which is run after document deletion.
 
 ### fullErrors
 *Default to `false`*
