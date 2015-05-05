@@ -146,6 +146,9 @@ A function with the signature `function(res, result, done)` which is run after d
 A function with the signature `function(res, result, done)` which is run after document deletion.
 
 ### fullErrors
-*Default to `false`*
+
+> **Removed in ~1.0.0**
+
+*Defaults to `false`*
 
 When an error occurs in mongoose, the full error object, if available, will be returned instead of just the HTTP status message.
