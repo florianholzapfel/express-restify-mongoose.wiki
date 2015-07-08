@@ -1,6 +1,9 @@
 ## Options
 
 ### strict
+
+> **Removed in ~1.0.0**
+
 *Defaults to `false`*
 
 When set to true, disallows DELETE all, POST with `idProperty` and PUT without `idProperty`.
