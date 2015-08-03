@@ -65,6 +65,30 @@ restify.defaults({
 ### access
 A function that takes the req object and returns or yields 'public', 'private', or 'protected'. This function will be called for every GET POST and PUT request and filter out the appropriate fields
 
+**Example: allow private access to administrators, otherwise public**
+```javascript
+restify.defaults({
+  access: function (req) {
+    if (req.user.isAdmin) {
+      return 'private'
+    }
+
+    return 'public'
+  }
+})
+```
+
+**Example: perform async logic**
+```javascript
+restify.defaults({
+  access: function (req, cb) {
+    performAsyncOps(function () {
+      cb('public')
+    })
+  }
+})
+```
+
 ### plural
 *Defaults to `true`*
 
